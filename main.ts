@@ -1,12 +1,17 @@
-// One egg, one addition, final version (2026-12-23): a 2 tbsp
-// Parmesan ring that laces into a salty cheese skirt in 90 seconds —
-// crisp edges, jammy yolk, precise quantity and timing, one pan.
+// Selling points for this revision: an exact spoonful and a timed
+// wait make it feel doable, the lacy skirt plus jammy yolk give a
+// clear picture, and the closing jab at toast supplies the twist.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const line =
-  "Crack one egg into a sizzling ring of 2 tbsp Parmesan, 90 seconds: lacy cheese skirt, crisp edges, jammy yolk — shatter, dip, no toast, one pan to wash.";
-if (line.length > 180) throw new Error("over the 180-char limit");
+const entryLine =
+  "Scatter 2 tbsp Parmesan in a sizzling pan, crack 1 egg into its centre, wait 90 seconds: shatter the lacy salty skirt, dip it in jammy yolk — toast, you're fired.";
+
+const limit = 180;
+if (entryLine.length > limit) {
+  throw new Error(`entry is ${entryLine.length} chars, limit is ${limit}`);
+}
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n");
-console.log(`${line} (${line.length}/180)`);
+writeFileSync("/output/entry.txt", entryLine + "\n");
+console.log(entryLine);
+console.log(`length: ${entryLine.length}/${limit}`);
